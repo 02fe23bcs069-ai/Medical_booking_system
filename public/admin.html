@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Medical Appointment System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-actions">
+                <div>
+                    <h1>👨‍💼 Admin Dashboard</h1>
+                    <p style="color: var(--text-secondary);">Welcome, <span id="adminName">Admin</span></p>
+                </div>
+                <div>
+                    <button class="btn btn-danger" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="alertContainer"></div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('doctors')">Manage Doctors</button>
+            <button class="tab" onclick="switchTab('appointments')">Appointments</button>
+        </div>
+
+        <!-- Doctors Tab -->
+        <div id="doctors" class="tab-content active">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Manage Doctors</h2>
+                    <button class="btn btn-primary" onclick="showAddDoctorModal()">+ Add Doctor</button>
+                </div>
+                <div class="search-bar">
+                    <input type="text" id="doctorSearch" placeholder="Search doctors..." onkeyup="searchDoctors()">
+                    <select id="specializationFilter" onchange="searchDoctors()">
+                        <option value="">All Specializations</option>
+                        <option value="Cardiology">Cardiology</option>
+                        <option value="Neurology">Neurology</option>
+                        <option value="Orthopedics">Orthopedics</option>
+                    </select>
+                </div>
+                <div id="doctorsList" class="grid grid-3">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Appointments Tab -->
+        <div id="appointments" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">All Appointments</h2>
+                </div>
+                <div id="appointmentsList" class="table-container">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Doctor Modal -->
+    <div id="doctorModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeDoctorModal()">&times;</span>
+            <h2 id="modalTitle">Add Doctor</h2>
+            <form id="doctorForm">
+                <input type="hidden" id="doctorId">
+                <div class="form-group">
+                    <label for="doctorName">Name *</label>
+                    <input type="text" id="doctorName" required>
+                </div>
+                <div class="form-group">
+                    <label for="doctorEmail">Email *</label>
+                    <input type="email" id="doctorEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="doctorPhone">Phone *</label>
+                    <input type="tel" id="doctorPhone" required>
+                </div>
+                <div class="form-group">
+                    <label for="doctorSpecialization">Specialization *</label>
+                    <select id="doctorSpecialization" required>
+                        <option value="">Select Specialization</option>
+                        <option value="Cardiology">Cardiology</option>
+                        <option value="Neurology">Neurology</option>
+                        <option value="Orthopedics">Orthopedics</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="doctorQualification">Qualification</label>
+                    <input type="text" id="doctorQualification">
+                </div>
+                <div class="form-group">
+                    <label for="doctorExperience">Experience (years)</label>
+                    <input type="number" id="doctorExperience" min="0">
+                </div>
+                <div class="form-group">
+                    <label>Available Days</label>
+                    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                        <label><input type="checkbox" value="Monday"> Monday</label>
+                        <label><input type="checkbox" value="Tuesday"> Tuesday</label>
+                        <label><input type="checkbox" value="Wednesday"> Wednesday</label>
+                        <label><input type="checkbox" value="Thursday"> Thursday</label>
+                        <label><input type="checkbox" value="Friday"> Friday</label>
+                        <label><input type="checkbox" value="Saturday"> Saturday</label>
+                        <label><input type="checkbox" value="Sunday"> Sunday</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Time Slots (Example: Monday 09:00-17:00)</label>
+                    <div id="timeSlotsContainer"></div>
+                    <button type="button" class="btn btn-secondary" onclick="addTimeSlot()" style="margin-top: 10px;">+ Add Time Slot</button>
+                </div>
+                <button type="submit" class="btn btn-primary">Save Doctor</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>

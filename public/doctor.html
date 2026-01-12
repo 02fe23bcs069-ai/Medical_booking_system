@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Dashboard - Medical Appointment System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-actions">
+                <div>
+                    <h1>👨‍⚕️ Doctor Dashboard</h1>
+                    <p style="color: var(--text-secondary);">Welcome, <span id="doctorName">Doctor</span></p>
+                </div>
+                <div>
+                    <button class="btn btn-danger" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="alertContainer"></div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('patients')">Patient History</button>
+            <button class="tab" onclick="switchTab('bills')">Manage Bills</button>
+        </div>
+
+        <!-- Patient History Tab -->
+        <div id="patients" class="tab-content active">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Patient History</h2>
+                </div>
+                <div id="patientsList" class="table-container">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bills Tab -->
+        <div id="bills" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Manage Bills</h2>
+                    <button class="btn btn-primary" onclick="showAddBillModal()">+ Add Bill</button>
+                </div>
+                <div id="billsList" class="table-container">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Bill Modal -->
+    <div id="billModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeBillModal()">&times;</span>
+            <h2 id="billModalTitle">Add Bill</h2>
+            <form id="billForm">
+                <input type="hidden" id="billId">
+                <div class="form-group">
+                    <label for="billPatientId">Patient *</label>
+                    <select id="billPatientId" required>
+                        <option value="">Select Patient</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="billAppointmentId">Appointment (Optional)</label>
+                    <select id="billAppointmentId">
+                        <option value="">Select Appointment</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="billAmount">Amount *</label>
+                    <input type="number" id="billAmount" step="0.01" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label for="billDescription">Description</label>
+                    <textarea id="billDescription" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="billStatus">Status</label>
+                    <select id="billStatus">
+                        <option value="Pending">Pending</option>
+                        <option value="Paid">Paid</option>
+                        <option value="Cancelled">Cancelled</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">Save Bill</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/doctor.js"></script>
+</body>
+</html>
+

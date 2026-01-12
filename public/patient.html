@@ -1,0 +1,21 @@
+<h2>Departments</h2>
+<ul id="departments"></ul>
+
+<script>
+fetch("http://localhost:3000/api/departments")
+  .then(r => r.json())
+  .then(data => {
+    data.forEach(d => {
+      const li = document.createElement("li");
+      li.innerText = d.name;
+      li.onclick = () => loadDoctors(d._id);
+      document.getElementById("departments").appendChild(li);
+    });
+  });
+
+function loadDoctors(deptId) {
+  fetch(`http://localhost:3000/api/doctors/${deptId}`)
+    .then(r => r.json())
+    .then(console.log);
+}
+</script>
